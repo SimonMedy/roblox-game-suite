@@ -8,10 +8,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-
+MANIFEST = "upstream/asset-v3.3.0.json"
 
 def check(root: Path = ROOT) -> list[str]:
-    manifest = json.loads((root / "upstream/asset-v3.2.0.json").read_text(encoding="utf-8"))
+    manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
     asset = root / "skills/roblox-asset-workflow"
     issues = []
     for relative, expected in manifest["files"].items():
@@ -25,12 +25,11 @@ def check(root: Path = ROOT) -> list[str]:
             issues.append(f"Asset source differs from pinned {manifest['tag']}: {relative}")
     return issues
 
-
 if __name__ == "__main__":
     issues = check()
     if issues:
         for issue in issues:
             print("FAIL:", issue)
         sys.exit(1)
-    manifest = json.loads((ROOT / "upstream/asset-v3.2.0.json").read_text(encoding="utf-8"))
+    manifest = json.loads((ROOT / MANIFEST).read_text(encoding="utf-8"))
     print(f"Asset source matches pinned {manifest['tag']} ({len(manifest['files'])} unchanged blobs; local overrides documented).")
