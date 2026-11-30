@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.10 — 2026-11-30
+
+- Synced `roblox-asset-workflow` from standalone source v3.3.0 (upstream PR #7) and updated its pinned Git blob manifest to `upstream/asset-v3.3.0.json`; source artifacts and file integrity are verified by CI.
+- Added optional, lazy-loaded `references/uv-guided-texturing.md`: UV islands/layout, registered curvature and material-ID guides, style-conditioned albedo generation, in-Blender seam repair, editable masks and meaningful PBR/Roblox Studio import checks.
+- Preserved all three specialist skill names, audit tools and native VFX/audio guidance; did not import any unseen third-party skill, add image API dependencies, or promise guaranteed AAA/one-shot textures. Roblox/game-device quality remains UNVERIFIED until tested on an asset.
+
 ## 0.1.9 — 2026-11-28
 
 - Added a lazy-loaded Studio QA reference for `Trail`/`Beam` UV diagnosis using asymmetric U/V textures, texture mode/repeat checks, high-speed exhaust continuity, and ball/entity hybrid auras.

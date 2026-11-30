@@ -1,0 +1,30 @@
+# Optional UV-guided image texturing — Blender → Roblox
+
+Use when an asset benefits from **original stylized painted detail** that would be difficult to produce with simple materials or procedural nodes. This is an optional technique, **not** a requirement for every asset and not a claim of one-shot AAA quality. It is inspired by a publicly described workflow (UV layout + curvature/edge guide + style reference), **not** copied from an unaudited third-party skill. Follow `REF`, `LOCK`, `UV`, `SAFE`, `RBX` and `VERIFY` from `../SKILL.md`.
+
+## Before painting: choose the right method
+
+- For swappable car skins, tintable regions, moving UVs, exact logos, text or repetitive trim, preserve **editable masks/UV regions and layers**; don't flatten everything into one irreversible painting.
+- For simple colors, decals, tiling materials or precise mechanical detail, traditional Blender procedural/material/texture-paint workflows may be better than generative painting.
+- Use reference artwork only when licensed/authorized. A style reference guides general color and material language; do not reproduce recognizable copyrighted graphics, branding or existing game assets without rights.
+
+## Guided painting workflow
+
+1. **Lock the model first.** Confirm silhouette and geometry; keep the HQ `.blend` and source-generation script. Export a comparison render from multiple angles. Work on a duplicate material/texture set, not the only accepted master.
+2. **UV layout:** unwrap by material and expected camera coverage. Minimize stretch, maintain sensible texel density, prioritize visible regions, preserve needed symmetry/tiling and avoid unintended overlaps. Preserve logical adjacency where useful, but a single unbroken island is neither necessary nor always possible. Pad islands generously for mipmaps and avoid painting right up to UV island borders. Export a pixel-accurate UV layout for the intended atlas size.
+3. **Guides in the same coordinate space:** bake a geometry-derived curvature or edge guide (convex/concave cues); optionally include material IDs, orientation markers, edge distance, AO and an asymmetric UV checker. All guides must use the **exact same UV mapping, image dimensions, pixel registration and color-space conventions** as the target atlas. Ivory/red is one *legend*, not a universal physical meaning; label guide colors explicitly and keep them separate from the final albedo.
+4. **Paint base color:** send the UV layout, registered edge/material guides and permitted style reference to an image generator that supports useful image conditioning. Specify a **flat texture atlas**, not a perspective render; preserve island positions, scale, boundaries and mask colors; prohibit new UV islands, text or invented details outside the intended regions. Generate **only the necessary material layers** and keep masks for repainting. Image models can still warp island shapes despite instructions: pixel correspondence must be checked, never assumed.
+5. **Project and inspect:** assign the output in Blender at its original resolution. Compare 3D views from front/back/sides/top and glancing angles under neutral and game-like lighting. Check seam continuity across UV island boundaries, high-contrast edges, texture smearing, repeated motifs, edge stripes, shading baked twice and color mismatches. If the model allows, inspect deformation poses too. Iterate by **targeted inpainting, Blender texture paint or reprojection**, not uncontrolled regeneration of an approved mesh.
+6. **PBR maps separately:** base color should avoid unintended lighting baked into albedo. Do **not** treat brightness as height or derive physically trustworthy roughness/metalness from color alone. Bake normal/height from known geometry or sculpt data when available, and author roughness/metalness by actual material classes and measured style goals. If AI proposes height/roughness, inspect consistency and correct errors. Convert/validate tangent-space normals for Roblox's expected **OpenGL normal-map orientation**; test under moving light. Roblox `SurfaceAppearance` uses `ColorMap`, `NormalMap`, `RoughnessMap` and `MetalnessMap`; height/gloss are not interchangeable direct inputs. Masks, emissive treatment and engine compatibility need separate validation.
+7. **Export and audit:** save `.blend`, UV layout, curvature/material guides, final textures, source prompts/settings, masks and revision history. Verify atlas boundaries, padding/dilation, alpha, UV coordinates, import orientation and materials. Export GAME and optional MOBILE; import into Studio and inspect under actual camera, daylight/night, effects and graphics settings. Resize textures only when visual benefit and device memory justify it. Report any Roblox/MOBILE tests not run as **UNVERIFIED**.
+
+## Minimal acceptance checks
+
+- **PASS texture alignment:** exported layout, masks and painted atlas share identical dimensions and registration; UV checker/markers match the assigned geometry; no obvious displaced islands.
+- **PASS seams:** side-by-side adjacent 3D surfaces agree in color/motif at joins; no leaking/bleeding, awkward edge bands or conspicuous tiled artifacts after mipmapping.
+- **PASS materials:** moving-light tests show plausible normal, roughness and metal response; authoring remains editable and tintable components remain independent.
+- **PASS GAME:** the imported Roblox model retains the correct silhouette, texture detail and intended material/skin behavior at gameplay camera distance; consider texture and mesh budgets.
+- **FAIL:** visible seam, stretched motifs, UV misregistration, doubled painted shadows, fake height from color, irreversibly baked cosmetic colors, or missing rights.
+- **UNVERIFIED:** source-only or Blender-only renders without Studio import, performance/device testing, or missing guide/output comparisons. A beautiful flat atlas is not proof of a finished 3D asset.
+
+Useful docs: https://docs.blender.org/manual/en/latest/modeling/meshes/uv/unwrapping/index.html · https://create.roblox.com/docs/art/modeling/surface-appearance
