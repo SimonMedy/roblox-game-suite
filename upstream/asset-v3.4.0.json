@@ -1,11 +1,12 @@
 {
   "repository": "SimonMedy/roblox-asset-workflow",
-  "tag": "v3.3.0",
-  "source_commit": "11fb554abe24a0e5de2a6bf7f6f74c371e8ca12d",
-  "description": "Pinned original asset sources from standalone v3.3.0 (upstream PR #7); suite-specific scripts/validate_skill.py and README.md remain local overrides.",
-  "local_overrides": ["scripts/validate_skill.py", "README.md"],
+  "tag": "v3.4.0",
+  "source_commit": "0f84fe207dd24c9f964a3997dce436f3baecd6c2",
+  "description": "Pinned asset sources from standalone v3.4.0 (upstream PR #8); suite-specific README.md and scripts/validate_skill.py are local overrides.",
+  "local_overrides": ["README.md", "scripts/validate_skill.py"],
   "files": {
-    "SKILL.md": "101da30e4ebd61bc846b2e065ff78cb94e2463b0",
+    "SKILL.md": "a23b146796010a3441d5bc634d44f76c00a48f2e",
+    "references/reference-matching-qa.md": "b88a1ef21423b6348cf239067424f5428346d693",
     "references/uv-guided-texturing.md": "357b55d3fbbec5326428c7fab94014fd9659e25e",
     "references/audio-sfx.md": "dda76b5cb300d81a1d2b118ded85e4acd212f1ef",
     "references/environments.md": "8a6c0e78f6891576a7e52a45f06ec1953e345267",

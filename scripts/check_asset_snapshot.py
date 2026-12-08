@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = "upstream/asset-v3.3.0.json"
+MANIFEST = "upstream/asset-v3.4.0.json"
 
 def check(root: Path = ROOT) -> list[str]:
     manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))

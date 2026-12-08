@@ -14,8 +14,8 @@ class AssetSnapshotTests(unittest.TestCase):
             root = Path(temp)
             (root / "upstream").mkdir()
             (root / "skills/roblox-asset-workflow").mkdir(parents=True)
-            (root / "upstream/asset-v3.3.0.json").write_text(
-                json.dumps({"tag": "v3.3.0", "files": {"SKILL.md": "0" * 40}}))
+            (root / "upstream/asset-v3.4.0.json").write_text(
+                json.dumps({"tag": "v3.4.0", "files": {"SKILL.md": "0" * 40}}))
             (root / "skills/roblox-asset-workflow/SKILL.md").write_text("not original")
             self.assertTrue(any("differs" in issue for issue in check(root)))
 

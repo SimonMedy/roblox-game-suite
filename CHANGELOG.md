@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.11 — 2026-12-08
+
+- Audited Yorus `blender-image-to-3d` and Sculta; integrated only reusable, attributed reference-matching QA into upstream `roblox-asset-workflow v3.4.0` and synced it into the Game Suite.
+- New lazy reference for calibrated cameras, silhouette/landmark comparisons, masking, crop-aware measurements, and actual GAME export/Roblox Studio acceptance. Avoids fixed silhouette percentages and false one-angle accuracy claims.
+- Sculta is **not installed**: documentation treats its current static mesh generation as an experimental alternative, noting loss of imported image textures, UVs, rigs and animations during GLB round trips.
+- Updated `upstream/asset-v3.4.0.json` with verified Git blob hashes and regression fixture; no scripts from other skill vaults imported, no additional dependency or specialist skill. Actual Blender/Roblox results are UNVERIFIED until tested.
+
 ## 0.1.10 — 2026-11-30
 
 - Synced `roblox-asset-workflow` from standalone source v3.3.0 (upstream PR #7) and updated its pinned Git blob manifest to `upstream/asset-v3.3.0.json`; source artifacts and file integrity are verified by CI.
