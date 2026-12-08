@@ -26,6 +26,7 @@ compatibility: Requires an asset creation tool (Blender recommended). Blender MC
 6. Deliver source, export(s), previews and a concise audit: changed items, unresolved issues, total and largest per-mesh triangle counts, materials/textures, cosmetic readiness and verified test environment. Never claim performance without measurements.
 ## Load only the relevant references
 - Vehicle / machinery: [references/vehicles.md](references/vehicles.md)
+- Reference-image modeling and measured silhouette QA: [references/reference-matching-qa.md](references/reference-matching-qa.md)
 - Surface skins, colors, animated appearances: [references/skins.md](references/skins.md)
 - Optional image-guided UV painting / texture maps: [references/uv-guided-texturing.md](references/uv-guided-texturing.md)
 - Environments / maps: [references/environments.md](references/environments.md)
